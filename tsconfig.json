@@ -12,7 +12,16 @@
     "jsx": "react-jsx",
     "strict": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@src/*": ["src/*"],
+      "@ui/*": ["src/ui/*"],
+      "@phaser/*": ["src/phaser/*"],
+      "@domain/*": ["src/domain/*"],
+      "@net/*": ["src/net/*"],
+      "@proto/*": ["src/proto/*"],
+      "@state": ["src/state"],
+      "@state/*": ["src/state/*"]
+    }
   },
   "include": ["src"]
 }

@@ -1,7 +1,7 @@
-import { getContext, setPlayerId, setSkills, upsertProjects, patchProjectProgress, store, setContent } from '../state'
-import { game } from '../proto/game'
-import { mapPbSkills } from '../domain/types/player'
-import { mapPbProjectSummaries } from '../domain/types/project'
+import { getContext, setPlayerId, setSkills, upsertProjects, patchProjectProgress, store, setContent } from '@state'
+import { game } from '@proto/game'
+import { mapPbSkills } from '@domain/types/player'
+import { mapPbProjectSummaries } from '@domain/types/project'
 
 class ApiClient {
   private ws: WebSocket | null = null
@@ -39,6 +39,7 @@ class ApiClient {
     const env = game.Envelope.decode(buf)
     switch (true) {
       case !!env.server_snapshot: {
+          console.log(env.server_snapshot)
         if (env.server_snapshot?.player) {
           const pid = env.server_snapshot.player.id || ''
           store.dispatch(setPlayerId(pid))
@@ -61,12 +62,14 @@ class ApiClient {
             subtypes: pt.subtypes || [],
             required_categories: pt.required_categories || [],
             required_types: pt.required_types || [],
+            allowed_categories: (pt as any).allowed_categories || [],
+            allowed_types: (pt as any).allowed_types || [],
           })),
           technologies: (c.technologies || []).map(t => ({
             slug: t.slug || '',
             name: t.name || '',
             category: t.category || '',
-            type: t.type || '',
+            types: (Array.isArray((t as any).types) ? (t as any).types : ((t as any).type ? [ (t as any).type ] : [])).filter(Boolean),
             parents: t.parent || [],
           })),
           perks: c.perks || [],
@@ -97,6 +100,7 @@ class ApiClient {
   }
   pauseProject(id: string){ this.sendEnvelope({ pause_project: game.ProjectRef.create({ id }) }) }
   resumeProject(id: string){ this.sendEnvelope({ resume_project: game.ProjectRef.create({ id }) }) }
+  nextStage(id: string){ this.sendEnvelope({ progress_update: game.ProgressUpdate.create({ name: 'next_stage', project_id: id }) }) }
   requestProjects(){ this.sendEnvelope({ list_projects: game.ListProjects.create({}) }) }
   requestContent(){ this.sendEnvelope({ content_request: game.ContentRequest.create({}) }) }
 

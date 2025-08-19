@@ -1652,6 +1652,12 @@ export namespace game {
 
         /** ProductTypeView required_types */
         required_types?: (string[]|null);
+
+        /** ProductTypeView allowed_categories */
+        allowed_categories?: (string[]|null);
+
+        /** ProductTypeView allowed_types */
+        allowed_types?: (string[]|null);
     }
 
     /** Represents a ProductTypeView. */
@@ -1677,6 +1683,12 @@ export namespace game {
 
         /** ProductTypeView required_types. */
         public required_types: string[];
+
+        /** ProductTypeView allowed_categories. */
+        public allowed_categories: string[];
+
+        /** ProductTypeView allowed_types. */
+        public allowed_types: string[];
 
         /**
          * Creates a new ProductTypeView instance using the specified properties.
@@ -1768,8 +1780,8 @@ export namespace game {
         /** TechnologyView category */
         category?: (string|null);
 
-        /** TechnologyView type */
-        type?: (string|null);
+        /** TechnologyView types */
+        types?: (string[]|null);
 
         /** TechnologyView parent */
         parent?: (string[]|null);
@@ -1796,8 +1808,8 @@ export namespace game {
         /** TechnologyView category. */
         public category: string;
 
-        /** TechnologyView type. */
-        public type: string;
+        /** TechnologyView types. */
+        public types: string[];
 
         /** TechnologyView parent. */
         public parent: string[];

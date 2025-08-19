@@ -1,8 +1,8 @@
 import Phaser from 'phaser'
-import { subscribeContext, getContext, setSelectedProject, store } from '../state'
-import { API } from '../net/api'
-import { ProgressBar } from './objects/ProgressBar'
-import { Project } from '../domain/types/project';
+import { subscribeContext, getContext, setSelectedProject, store } from '@state'
+import { API } from '@net/api'
+import { ProgressBar } from '@phaser/objects/ProgressBar'
+import { Project } from '@domain/types/project';
 
 export class UIScene extends Phaser.Scene {
   title!: Phaser.GameObjects.Text
@@ -20,17 +20,9 @@ export class UIScene extends Phaser.Scene {
     this.title = this.add.text(16, 18, '-', { color:'#eaeaea', fontSize:'18px' })
     this.bar = new ProgressBar(this, 16, 44, w-32, 12)
 
-    const pause = this.add.text(w-220, 12, '[ Pause ]', { color:'#eaeaea'}).setInteractive({ useHandCursor:true })
-    const resume = this.add.text(w-140, 12, '[ Resume ]', { color:'#eaeaea'}).setInteractive({ useHandCursor:true })
-    this.createButton = this.add.text(w-60, 12, '[ + ]', { color:'#2ecc71'}).setInteractive({ useHandCursor:true })
-    pause.on('pointerup', () => { const id = getContext().selectedProjectId; if (id) API.pauseProject(id) })
-    resume.on('pointerup', () => { const id = getContext().selectedProjectId; if (id) API.resumeProject(id) })
-    this.createButton.on('pointerup', () => this.openCreateModal())
-
     // Projects list (left panel)
     this.projectsList = this.add.container(16, 100)
-    const refresh = this.add.text(16, 78, '[ Refresh ]', { color:'#eaeaea'}).setInteractive({ useHandCursor:true })
-    refresh.on('pointerup', () => API.requestProjects())
+    // Remain only list and data render; UI buttons moved to React controls
 
     // Skills panel (right)
     this.skillsList = this.add.container(this.game.scale.width - 240, 80)
@@ -84,12 +76,7 @@ export class UIScene extends Phaser.Scene {
     }
   }
 
-  openCreateModal(){
-    const name = prompt('Project name', 'New App') || ''
-    const techs = prompt('Technologies (comma-separated)', 'Go,PostgreSQL,React') || ''
-    const arr = techs.split(',').map(s=>s.trim()).filter(Boolean)
-    if (name && arr.length) API.startProject(name, arr)
-  }
+  openCreateModal(){}
 }
 
 

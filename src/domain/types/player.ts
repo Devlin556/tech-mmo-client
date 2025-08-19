@@ -1,4 +1,4 @@
-import { game } from '../../proto/game'
+import { game } from '@proto/game'
 export type PlayerId = string
 
 export type Skill = { level: number; xp: number }

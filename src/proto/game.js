@@ -4174,6 +4174,8 @@ export const game = $root.game = (() => {
          * @property {Array.<string>|null} [subtypes] ProductTypeView subtypes
          * @property {Array.<string>|null} [required_categories] ProductTypeView required_categories
          * @property {Array.<string>|null} [required_types] ProductTypeView required_types
+         * @property {Array.<string>|null} [allowed_categories] ProductTypeView allowed_categories
+         * @property {Array.<string>|null} [allowed_types] ProductTypeView allowed_types
          */
 
         /**
@@ -4188,6 +4190,8 @@ export const game = $root.game = (() => {
             this.subtypes = [];
             this.required_categories = [];
             this.required_types = [];
+            this.allowed_categories = [];
+            this.allowed_types = [];
             if (properties)
                 for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -4235,6 +4239,22 @@ export const game = $root.game = (() => {
         ProductTypeView.prototype.required_types = $util.emptyArray;
 
         /**
+         * ProductTypeView allowed_categories.
+         * @member {Array.<string>} allowed_categories
+         * @memberof game.ProductTypeView
+         * @instance
+         */
+        ProductTypeView.prototype.allowed_categories = $util.emptyArray;
+
+        /**
+         * ProductTypeView allowed_types.
+         * @member {Array.<string>} allowed_types
+         * @memberof game.ProductTypeView
+         * @instance
+         */
+        ProductTypeView.prototype.allowed_types = $util.emptyArray;
+
+        /**
          * Creates a new ProductTypeView instance using the specified properties.
          * @function create
          * @memberof game.ProductTypeView
@@ -4271,6 +4291,12 @@ export const game = $root.game = (() => {
             if (message.required_types != null && message.required_types.length)
                 for (let i = 0; i < message.required_types.length; ++i)
                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.required_types[i]);
+            if (message.allowed_categories != null && message.allowed_categories.length)
+                for (let i = 0; i < message.allowed_categories.length; ++i)
+                    writer.uint32(/* id 6, wireType 2 =*/50).string(message.allowed_categories[i]);
+            if (message.allowed_types != null && message.allowed_types.length)
+                for (let i = 0; i < message.allowed_types.length; ++i)
+                    writer.uint32(/* id 7, wireType 2 =*/58).string(message.allowed_types[i]);
             return writer;
         };
 
@@ -4331,6 +4357,18 @@ export const game = $root.game = (() => {
                         if (!(message.required_types && message.required_types.length))
                             message.required_types = [];
                         message.required_types.push(reader.string());
+                        break;
+                    }
+                case 6: {
+                        if (!(message.allowed_categories && message.allowed_categories.length))
+                            message.allowed_categories = [];
+                        message.allowed_categories.push(reader.string());
+                        break;
+                    }
+                case 7: {
+                        if (!(message.allowed_types && message.allowed_types.length))
+                            message.allowed_types = [];
+                        message.allowed_types.push(reader.string());
                         break;
                     }
                 default:
@@ -4395,6 +4433,20 @@ export const game = $root.game = (() => {
                     if (!$util.isString(message.required_types[i]))
                         return "required_types: string[] expected";
             }
+            if (message.allowed_categories != null && message.hasOwnProperty("allowed_categories")) {
+                if (!Array.isArray(message.allowed_categories))
+                    return "allowed_categories: array expected";
+                for (let i = 0; i < message.allowed_categories.length; ++i)
+                    if (!$util.isString(message.allowed_categories[i]))
+                        return "allowed_categories: string[] expected";
+            }
+            if (message.allowed_types != null && message.hasOwnProperty("allowed_types")) {
+                if (!Array.isArray(message.allowed_types))
+                    return "allowed_types: array expected";
+                for (let i = 0; i < message.allowed_types.length; ++i)
+                    if (!$util.isString(message.allowed_types[i]))
+                        return "allowed_types: string[] expected";
+            }
             return null;
         };
 
@@ -4435,6 +4487,20 @@ export const game = $root.game = (() => {
                 for (let i = 0; i < object.required_types.length; ++i)
                     message.required_types[i] = String(object.required_types[i]);
             }
+            if (object.allowed_categories) {
+                if (!Array.isArray(object.allowed_categories))
+                    throw TypeError(".game.ProductTypeView.allowed_categories: array expected");
+                message.allowed_categories = [];
+                for (let i = 0; i < object.allowed_categories.length; ++i)
+                    message.allowed_categories[i] = String(object.allowed_categories[i]);
+            }
+            if (object.allowed_types) {
+                if (!Array.isArray(object.allowed_types))
+                    throw TypeError(".game.ProductTypeView.allowed_types: array expected");
+                message.allowed_types = [];
+                for (let i = 0; i < object.allowed_types.length; ++i)
+                    message.allowed_types[i] = String(object.allowed_types[i]);
+            }
             return message;
         };
 
@@ -4455,6 +4521,8 @@ export const game = $root.game = (() => {
                 object.subtypes = [];
                 object.required_categories = [];
                 object.required_types = [];
+                object.allowed_categories = [];
+                object.allowed_types = [];
             }
             if (options.defaults) {
                 object.slug = "";
@@ -4478,6 +4546,16 @@ export const game = $root.game = (() => {
                 object.required_types = [];
                 for (let j = 0; j < message.required_types.length; ++j)
                     object.required_types[j] = message.required_types[j];
+            }
+            if (message.allowed_categories && message.allowed_categories.length) {
+                object.allowed_categories = [];
+                for (let j = 0; j < message.allowed_categories.length; ++j)
+                    object.allowed_categories[j] = message.allowed_categories[j];
+            }
+            if (message.allowed_types && message.allowed_types.length) {
+                object.allowed_types = [];
+                for (let j = 0; j < message.allowed_types.length; ++j)
+                    object.allowed_types[j] = message.allowed_types[j];
             }
             return object;
         };
@@ -4520,7 +4598,7 @@ export const game = $root.game = (() => {
          * @property {string|null} [slug] TechnologyView slug
          * @property {string|null} [name] TechnologyView name
          * @property {string|null} [category] TechnologyView category
-         * @property {string|null} [type] TechnologyView type
+         * @property {Array.<string>|null} [types] TechnologyView types
          * @property {Array.<string>|null} [parent] TechnologyView parent
          * @property {Array.<string>|null} [children] TechnologyView children
          */
@@ -4534,6 +4612,7 @@ export const game = $root.game = (() => {
          * @param {game.ITechnologyView=} [properties] Properties to set
          */
         function TechnologyView(properties) {
+            this.types = [];
             this.parent = [];
             this.children = [];
             if (properties)
@@ -4567,12 +4646,12 @@ export const game = $root.game = (() => {
         TechnologyView.prototype.category = "";
 
         /**
-         * TechnologyView type.
-         * @member {string} type
+         * TechnologyView types.
+         * @member {Array.<string>} types
          * @memberof game.TechnologyView
          * @instance
          */
-        TechnologyView.prototype.type = "";
+        TechnologyView.prototype.types = $util.emptyArray;
 
         /**
          * TechnologyView parent.
@@ -4620,8 +4699,9 @@ export const game = $root.game = (() => {
                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.name);
             if (message.category != null && Object.hasOwnProperty.call(message, "category"))
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.category);
-            if (message.type != null && Object.hasOwnProperty.call(message, "type"))
-                writer.uint32(/* id 4, wireType 2 =*/34).string(message.type);
+            if (message.types != null && message.types.length)
+                for (let i = 0; i < message.types.length; ++i)
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.types[i]);
             if (message.parent != null && message.parent.length)
                 for (let i = 0; i < message.parent.length; ++i)
                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.parent[i]);
@@ -4677,7 +4757,9 @@ export const game = $root.game = (() => {
                         break;
                     }
                 case 4: {
-                        message.type = reader.string();
+                        if (!(message.types && message.types.length))
+                            message.types = [];
+                        message.types.push(reader.string());
                         break;
                     }
                 case 5: {
@@ -4736,9 +4818,13 @@ export const game = $root.game = (() => {
             if (message.category != null && message.hasOwnProperty("category"))
                 if (!$util.isString(message.category))
                     return "category: string expected";
-            if (message.type != null && message.hasOwnProperty("type"))
-                if (!$util.isString(message.type))
-                    return "type: string expected";
+            if (message.types != null && message.hasOwnProperty("types")) {
+                if (!Array.isArray(message.types))
+                    return "types: array expected";
+                for (let i = 0; i < message.types.length; ++i)
+                    if (!$util.isString(message.types[i]))
+                        return "types: string[] expected";
+            }
             if (message.parent != null && message.hasOwnProperty("parent")) {
                 if (!Array.isArray(message.parent))
                     return "parent: array expected";
@@ -4774,8 +4860,13 @@ export const game = $root.game = (() => {
                 message.name = String(object.name);
             if (object.category != null)
                 message.category = String(object.category);
-            if (object.type != null)
-                message.type = String(object.type);
+            if (object.types) {
+                if (!Array.isArray(object.types))
+                    throw TypeError(".game.TechnologyView.types: array expected");
+                message.types = [];
+                for (let i = 0; i < object.types.length; ++i)
+                    message.types[i] = String(object.types[i]);
+            }
             if (object.parent) {
                 if (!Array.isArray(object.parent))
                     throw TypeError(".game.TechnologyView.parent: array expected");
@@ -4807,6 +4898,7 @@ export const game = $root.game = (() => {
                 options = {};
             let object = {};
             if (options.arrays || options.defaults) {
+                object.types = [];
                 object.parent = [];
                 object.children = [];
             }
@@ -4814,7 +4906,6 @@ export const game = $root.game = (() => {
                 object.slug = "";
                 object.name = "";
                 object.category = "";
-                object.type = "";
             }
             if (message.slug != null && message.hasOwnProperty("slug"))
                 object.slug = message.slug;
@@ -4822,8 +4913,11 @@ export const game = $root.game = (() => {
                 object.name = message.name;
             if (message.category != null && message.hasOwnProperty("category"))
                 object.category = message.category;
-            if (message.type != null && message.hasOwnProperty("type"))
-                object.type = message.type;
+            if (message.types && message.types.length) {
+                object.types = [];
+                for (let j = 0; j < message.types.length; ++j)
+                    object.types[j] = message.types[j];
+            }
             if (message.parent && message.parent.length) {
                 object.parent = [];
                 for (let j = 0; j < message.parent.length; ++j)
